@@ -355,23 +355,30 @@ class Tree(object):
 
         Update: add @deepcopy of pasted tree.
         """
-        assert isinstance(new_tree, Tree)
-        if nid is None:
-            raise OSError("First parameter can't be None")
-
+        # Validate inputs
         if not self.contains(nid):
             raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-
-        set_joint = set(new_tree._nodes) & set(self._nodes)  # joint keys
-        if set_joint:
-            # TODO: a deprecated routine is needed to avoid exception
-            raise ValueError('Duplicated nodes %s exists.' % list(set_joint))
-
+    
+        if new_tree is None or new_tree.root is None:
+            return
+    
+        # Handle potential node ID conflicts
+        if new_tree.root in self._nodes:
+            raise DuplicatedNodeIdError("Node '%s' already exists in the tree" % new_tree.root)
+    
+        # Create deep copy if requested
         if deepcopy:
-            for node in new_tree._nodes:
-                self._nodes.update({node.identifier: deepcopy(node)})
+            from copy import deepcopy as dp
+            nodes_to_add = {}
+            for node_id, node in new_tree._nodes.items():
+                nodes_to_add[node_id] = dp(node)
         else:
-            self._nodes.update(new_tree._nodes)
+            nodes_to_add = new_tree._nodes
+    
+        # Add all nodes from new tree to current tree
+        self._nodes.update(nodes_to_add)
+    
+        # Link the root of new tree as child of target node
         self.__update_fpointer(nid, new_tree.root, Node.ADD)
         self.__update_bpointer(new_tree.root, nid)
 
