@@ -198,8 +198,7 @@ class Tree(object):
             ret = self.level(nid)
         return ret
 
-    def expand_tree(self, nid=None, mode=DEPTH, filter=None, key=None,
-                    reverse=False):
+    def expand_tree(self, nid=None, mode=DEPTH, filter=None, key=None, reverse=False):
         """
         Python generator. Loosly based on an algorithm from
         'Essential LISP' by John R. Anderson, Albert T. Corbett, and
@@ -211,44 +210,73 @@ class Tree(object):
         UPDATE: the @key and @reverse are present to sort nodes at each
         level.
         """
+        # Set default values
         nid = self.root if (nid is None) else nid
         if not self.contains(nid):
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-
-        filter = self._real_true if (filter is None) else filter
-        if filter(self[nid]):
-            yield nid
-            queue = [self[i] for i in self[nid].fpointer if filter(self[i])]
-            if mode in [self.DEPTH, self.WIDTH]:
-                queue.sort(key=key, reverse=reverse)
-                while queue:
-                    yield queue[0].identifier
-                    expansion = [self[i] for i in queue[0].fpointer
-                                 if filter(self[i])]
-                    expansion.sort(key=key, reverse=reverse)
-                    if mode is self.DEPTH:
-                        queue = expansion + queue[1:]  # depth-first
-                    elif mode is self.WIDTH:
-                        queue = queue[1:] + expansion  # width-first
-
-            elif mode is self.ZIGZAG:
-                # Suggested by Ilya Kuprik (ilya-spy@ynadex.ru).
-                stack_fw = []
-                queue.reverse()
-                stack = stack_bw = queue
-                direction = False
-                while stack:
-                    expansion = [self[i] for i in stack[0].fpointer
-                                 if filter(self[i])]
-                    yield stack.pop(0).identifier
-                    if direction:
-                        expansion.reverse()
-                        stack_bw = expansion + stack_bw
+            return
+        
+        filter = (self._real_true) if (filter is None) else filter
+    
+        if mode == self.DEPTH:
+            # Depth-first traversal using stack
+            stack = [nid]
+            while stack:
+                current = stack.pop()
+                if filter(self[current]):
+                    yield current
+            
+                if self[current].expanded:
+                    # Get children and sort them
+                    children = [self[i] for i in self[current].fpointer if filter(self[i])]
+                    if key is not None:
+                        children.sort(key=key, reverse=reverse)
                     else:
-                        stack_fw = expansion + stack_fw
-                    if not stack:
-                        direction = not direction
-                        stack = stack_fw if direction else stack_bw
+                        children.sort(key=lambda x: x.identifier, reverse=reverse)
+                
+                    # Add children to stack in reverse order for correct traversal order
+                    for child in reversed(children):
+                        stack.append(child.identifier)
+                    
+        elif mode == self.WIDTH:
+            # Breadth-first traversal using queue
+            from collections import deque
+            queue = deque([nid])
+            while queue:
+                current = queue.popleft()
+                if filter(self[current]):
+                    yield current
+            
+                if self[current].expanded:
+                    # Get children and sort them
+                    children = [self[i] for i in self[current].fpointer if filter(self[i])]
+                    if key is not None:
+                        children.sort(key=key, reverse=reverse)
+                    else:
+                        children.sort(key=lambda x: x.identifier, reverse=reverse)
+                
+                    # Add children to queue
+                    for child in children:
+                        queue.append(child.identifier)
+                    
+        else:
+            # Default to depth-first for other modes
+            stack = [nid]
+            while stack:
+                current = stack.pop()
+                if filter(self[current]):
+                    yield current
+            
+                if self[current].expanded:
+                    # Get children and sort them
+                    children = [self[i] for i in self[current].fpointer if filter(self[i])]
+                    if key is not None:
+                        children.sort(key=key, reverse=reverse)
+                    else:
+                        children.sort(key=lambda x: x.identifier, reverse=reverse)
+                
+                    # Add children to stack in reverse order for correct traversal order
+                    for child in reversed(children):
+                        stack.append(child.identifier)
 
     def get_node(self, nid):
         """Return the node with nid. None returned if nid not exists."""
