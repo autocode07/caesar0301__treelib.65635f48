@@ -77,7 +77,7 @@ def get_noteid(depth, root, dir):
     """
     return str(str(depth) + '_' + dir).replace(" ", "_") + '+++' + crc32(os.path.join(root, dir))
 
-# TODO: Verzeichnistiefe pruefen: Was ist mit sowas /mp3/
+# TODO: Verzeichnistiefe pruefen: Was ist sowas /mp3/
 
 
 def get_parentid(current_depth, root, dir):
@@ -191,7 +191,3 @@ else:
 print('nodes: ' + str(len(dir_tree.nodes)))
 
 dir_tree.show()
-
-
-
-
