@@ -60,21 +60,8 @@ class Tree(object):
         """Initiate a new tree or copy another tree with a shallow or
         deep copy.
         """
-
-        #: dictionary, identifier: Node object
-        self._nodes = {}
-
-        #: identifier of the root node
-        self.root = None
-
-        if tree is not None:
-            self.root = tree.root
-
-            if deep:
-                for nid in tree._nodes:
-                    self._nodes[nid] = deepcopy(tree._nodes[nid])
-            else:
-                self._nodes = tree._nodes
+        """TODO: Implement this function"""
+        pass
 
     def __getitem__(self, key):
         """Return _nodes[key]"""
@@ -603,19 +590,34 @@ class Tree(object):
             siblings = [self[i] for i in self[pid].fpointer if i != nid]
 
         return siblings
-
-    def size(self, level=None):
+    def siblings(self, nid):
         """
-        Get the number of nodes of the whole tree if @level is not
-        given. Otherwise, the total number of nodes at specific level
-        is returned.
+        Return the siblings of given @nid.
 
-        @param level The level number in the tree. It must be between
-        [0, tree.depth].
-
-        Otherwise, InvalidLevelNumber exception will be raised.
+        If @nid is root or there are no siblings, an empty list is returned.
         """
-        return len(self._nodes)
+        # Check if node exists in the tree
+        if not self.contains(nid):
+            return []
+    
+        # Root node has no siblings
+        if nid == self.root:
+            return []
+    
+        # Get the parent of the current node
+        parent_id = self[nid].bpointer
+    
+        # If no parent (shouldn't happen for non-root), return empty list
+        if parent_id is None:
+            return []
+    
+        # Get all children of the parent (including the current node)
+        all_children = self[parent_id].fpointer
+    
+        # Remove the current node from the list to get only siblings
+        siblings_list = [child_id for child_id in all_children if child_id != nid]
+    
+        return siblings_list
 
     def subtree(self, nid):
         """
