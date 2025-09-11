@@ -180,12 +180,10 @@ class Tree(object):
         @return int
         @throw NodeIDAbsentError
         """
-        ret = 0
         if node is None:
             # Get maximum level of this tree
             leaves = self.leaves()
             for leave in leaves:
-                level = self.level(leave.identifier)
                 ret = level if level >= ret else ret
         else:
             # Get level of the given node
