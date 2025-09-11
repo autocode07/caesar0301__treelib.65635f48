@@ -18,28 +18,13 @@ class Node(object):
 
     def __init__(self, tag=None, identifier=None, expanded=True, data=None):
         """Create a new Node object to be placed inside a Tree object"""
-
-        #: if given as a parameter, must be unique
-        self._identifier = None
-        self._set_identifier(identifier)
-
-        #: None or something else
-        #: if None, self._identifier will be set to the identifier's value.
-        if tag is None:
-            self._tag = self._identifier
-        else:
-            self._tag = tag
-
-        #: boolean
-        self.expanded = expanded
-
-        #: identifier of the parent's node :
+        """TODO: Implement this function"""
+        self.tag = tag
+        self.identifier = identifier
+        self._expanded = expanded
+        self._data = data
         self._bpointer = None
-        #: identifier(s) of the soons' node(s) :
-        self._fpointer = list()
-
-        #: None or whatever given as a parameter
-        self.data = data
+        self._fpointer = []
 
     def __lt__(self, other):
         return self.tag < other.tag
