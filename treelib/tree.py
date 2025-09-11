@@ -53,8 +53,8 @@ class Tree(object):
         """Return a list of the nodes'identifiers matching the
         identifier argument.
         """
-        return [node for node in self._nodes
-                if node == identifier]
+        """TODO: Implement this function"""
+        return identifier in self._nodes
 
     def __init__(self, tree=None, deep=False):
         """Initiate a new tree or copy another tree with a shallow or
