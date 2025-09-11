@@ -265,11 +265,6 @@ class Tree(object):
             raise OSError("First parameter can't be None")
         if not self.contains(nid):
             raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-
-        try:
-            fpointer = self[nid].fpointer
-        except KeyError:
-            fpointer = []
         return fpointer
 
     def leaves(self, root=None):
