@@ -489,21 +489,23 @@ class Tree(object):
             # subtree() hasn't update the bpointer
             current = self[current].bpointer if self.root != current else None
 
-    def save2file(self, filename, nid=None, level=ROOT, idhidden=True,
-                  filter=None, key=None, reverse=False, line_type='ascii-ex'):
+    def save2file(self, filename, nid=None, level=ROOT, idhidden=True, filter=
+        None, key=None, reverse=False, line_type='ascii-ex'):
         """Update 20/05/13: Save tree into file for offline analysis"""
-        def _write_line(line, f):
-            f.write(line)
-            f.write('\n')
-        handler = lambda x: _write_line(x, open(filename, 'ab'))
-        self._print_backend(nid,
-                            level,
-                            idhidden,
-                            filter,
-                            key,
-                            reverse,
-                            line_type,
-                            handler)
+        with open(filename, 'w', encoding='utf-8') as f:
+            def write_to_file(line):
+                if isinstance(line, bytes):
+                    line = line.decode('utf-8')
+                f.write(line + '\n')
+        
+            self._print_backend(nid,
+                               level,
+                               idhidden,
+                               filter,
+                               key,
+                               reverse,
+                               line_type,
+                               func=write_to_file)
 
     def show(self, nid=None, level=ROOT, idhidden=True, filter=None,
              key=None, reverse=False, line_type='ascii-ex'):
