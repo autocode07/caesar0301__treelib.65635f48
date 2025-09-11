@@ -47,7 +47,7 @@ class Tree(object):
     """Tree objects are made of Node(s) stored in _nodes dictionary."""
 
     #: ROOT, DEPTH, WIDTH, ZIGZAG constants :
-    (ROOT, DEPTH, WIDTH, ZIGZAG) = list(range(4))
+    (ROOT, DEPTH, WIDTH) = range(3)
 
     def __contains__(self, identifier):
         """Return a list of the nodes'identifiers matching the
@@ -198,7 +198,7 @@ class Tree(object):
             ret = self.level(nid)
         return ret
 
-    def expand_tree(self, nid=None, mode=DEPTH, filter=None, key=None,
+    def expand_tree(self, nid=None, mode=DEPTH, filter=None, cmp=None, key=None,
                     reverse=False):
         """
         Python generator. Loosly based on an algorithm from
@@ -208,47 +208,23 @@ class Tree(object):
         UPDATE: the @filter function is performed on Node object during
         traversing.
 
-        UPDATE: the @key and @reverse are present to sort nodes at each
-        level.
+        UPDATE: the @cmp @key @reverse is present to sort node at each level.
         """
-        nid = self.root if (nid is None) else nid
-        if not self.contains(nid):
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
+        nid = self.root if (nid is None) else Node.sanitize_id(nid)
+        filter = (self._real_true) if (filter is None) else filter
 
-        filter = self._real_true if (filter is None) else filter
         if filter(self[nid]):
             yield nid
             queue = [self[i] for i in self[nid].fpointer if filter(self[i])]
-            if mode in [self.DEPTH, self.WIDTH]:
-                queue.sort(key=key, reverse=reverse)
-                while queue:
-                    yield queue[0].identifier
-                    expansion = [self[i] for i in queue[0].fpointer
-                                 if filter(self[i])]
-                    expansion.sort(key=key, reverse=reverse)
-                    if mode is self.DEPTH:
-                        queue = expansion + queue[1:]  # depth-first
-                    elif mode is self.WIDTH:
-                        queue = queue[1:] + expansion  # width-first
-
-            elif mode is self.ZIGZAG:
-                # Suggested by Ilya Kuprik (ilya-spy@ynadex.ru).
-                stack_fw = []
-                queue.reverse()
-                stack = stack_bw = queue
-                direction = False
-                while stack:
-                    expansion = [self[i] for i in stack[0].fpointer
-                                 if filter(self[i])]
-                    yield stack.pop(0).identifier
-                    if direction:
-                        expansion.reverse()
-                        stack_bw = expansion + stack_bw
-                    else:
-                        stack_fw = expansion + stack_fw
-                    if not stack:
-                        direction = not direction
-                        stack = stack_fw if direction else stack_bw
+            queue.sort(cmp=cmp, key=key, reverse=reverse)
+            while queue:
+                yield queue[0].identifier
+                expansion = [self[i] for i in queue[0].fpointer if filter(self[i])]
+                expansion.sort(cmp=cmp, key=key, reverse=reverse)
+                if mode is self.DEPTH:
+                    queue = expansion + queue[1:]  # depth-first
+                elif mode is self.WIDTH:
+                    queue = queue[1:] + expansion  # width-first
 
     def get_node(self, nid):
         """Return the node with nid. None returned if nid not exists."""
@@ -505,8 +481,23 @@ class Tree(object):
                             line_type,
                             handler)
 
-    def show(self, nid=None, level=ROOT, idhidden=True, filter=None,
-             key=None, reverse=False, line_type='ascii-ex'):
+    def show(self, nid=None, level=ROOT, idhidden=True, filter=None, cmp=None, key=None, reverse=False, line_type='ascii-ex'):
+        """
+        Print tree structure in hierarchy style.
+
+        For example:
+            Root
+            |___ C01
+            |	 |___ C11
+            |		  |___ C111
+            |		  |___ C112
+            |___ C02
+            |___ C03
+            |	 |___ C31
+        A more elegant way to achieve this function using Stack structure,
+        for constructing the Nodes Stack push and pop nodes with additional level info.
+        UPDATE: the @cmp @key @reverse is present to sort node at each level.
+        """
         self._print_backend(nid,
                             level,
                             idhidden,
