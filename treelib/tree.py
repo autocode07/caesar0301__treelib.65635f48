@@ -431,6 +431,11 @@ class Tree(object):
             del self._nodes[id]
         # Update its parent info
         self.__update_fpointer(parent, identifier, Node.DELETE)
+    
+        # If we removed the root node, reset the root
+        if identifier == self.root:
+            self.root = None
+    
         return cnt
 
     def remove_subtree(self, nid):
