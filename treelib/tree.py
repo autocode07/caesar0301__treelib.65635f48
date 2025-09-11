@@ -505,16 +505,10 @@ class Tree(object):
                             line_type,
                             handler)
 
-    def show(self, nid=None, level=ROOT, idhidden=True, filter=None,
-             key=None, reverse=False, line_type='ascii-ex'):
-        self._print_backend(nid,
-                            level,
-                            idhidden,
-                            filter,
-                            key,
-                            reverse,
-                            line_type,
-                            func=print)
+    def show(self, nid=None, level=ROOT, idhidden=True, filter=None, key=None,
+        reverse=False, line_type='ascii-ex'):
+        """TODO: Implement this function"""
+        self._print_backend(nid, level, idhidden, filter, key, reverse, line_type)
 
     def _print_backend(self, nid=None, level=ROOT, idhidden=True, filter=None,
                        key=None, reverse=False, line_type='ascii-ex',
