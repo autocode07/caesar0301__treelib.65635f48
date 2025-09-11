@@ -455,7 +455,7 @@ class Tree(object):
             return st
 
         if not self.contains(nid):
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
+            raise NodeIDAbsentError(nid % "Node '%s' is not in the tree")
         st.root = nid
 
         parent = self[nid].bpointer
