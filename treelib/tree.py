@@ -89,7 +89,9 @@ class Tree(object):
 
     def __setitem__(self, key, item):
         """Set _nodes[key]"""
-        self._nodes.update({key: item})
+        if not isinstance(item, Node):
+            raise OSError("Item must be object of Class::Node.")
+        self._nodes[key] = item
 
     def __update_bpointer(self, nid, parent_id):
         """set self[nid].bpointer"""
