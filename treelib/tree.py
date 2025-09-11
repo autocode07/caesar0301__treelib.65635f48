@@ -60,21 +60,16 @@ class Tree(object):
         """Initiate a new tree or copy another tree with a shallow or
         deep copy.
         """
-
-        #: dictionary, identifier: Node object
         self._nodes = {}
-
-        #: identifier of the root node
         self.root = None
-
+    
         if tree is not None:
             self.root = tree.root
-
             if deep:
-                for nid in tree._nodes:
-                    self._nodes[nid] = deepcopy(tree._nodes[nid])
+                for nid, node in tree._nodes.items():
+                    self._nodes[nid] = deepcopy(node)
             else:
-                self._nodes = tree._nodes
+                self._nodes = tree._nodes.copy()
 
     def __getitem__(self, key):
         """Return _nodes[key]"""
