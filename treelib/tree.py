@@ -24,8 +24,8 @@ class NodeIDAbsentError(Exception):
 class MultipleRootError(Exception):
     """Exception throwed if more than one root exists in a tree."""
     pass
-
-
+    
+    
 class DuplicatedNodeIdError(Exception):
     """Exception throwed if an identifier already exists in a tree."""
     pass
@@ -133,7 +133,7 @@ class Tree(object):
         """
         if not isinstance(node, Node):
             raise OSError("First parameter must be object of Class::Node.")
-
+            
         if node.identifier in self._nodes:
             raise DuplicatedNodeIdError("Can't create node "
                                         "with ID '%s'" % node.identifier)
