@@ -207,7 +207,7 @@ class Tree(object):
 
         UPDATE: the @filter function is performed on Node object during
         traversing.
-
+        
         UPDATE: the @key and @reverse are present to sort nodes at each
         level.
         """
@@ -347,6 +347,33 @@ class Tree(object):
             return None
 
         return self[pid]
+
+    def siblings(self, nid):
+        """
+        Return the siblings of given @nid.
+
+        If @nid is root or there are no siblings, an empty list is returned.
+        """
+        siblings = []
+
+        if nid != self.root:
+            pid = self[nid].bpointer
+            siblings = [self[i] for i in self[pid].fpointer if i != nid]
+
+        return siblings
+
+    def size(self, level=None):
+        """
+        Get the number of nodes of the whole tree if @level is not
+        given. Otherwise, the total number of nodes at specific level
+        is returned.
+
+        @param level The level number in the tree. It must be between
+        [0, tree.depth].
+
+        Otherwise, InvalidLevelNumber exception will be raised.
+        """
+        return len(self._nodes)
 
     def paste(self, nid, new_tree, deepcopy=False):
         """
