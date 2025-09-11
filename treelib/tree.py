@@ -106,25 +106,39 @@ class Tree(object):
 
     def _to_dict(self, nid=None, key=None, reverse=False, with_data=False):
         """transform self into a dict"""
-
-        nid = self.root if (nid is None) else nid
-        ntag = self[nid].tag
-        tree_dict = {ntag: {"children": []}}
-        if with_data:
-            tree_dict[ntag]["data"] = self[nid].data
-
-        if self[nid].expanded:
-            queue = [self[i] for i in self[nid].fpointer]
-            key = (lambda x: x) if (key is None) else key
-            queue.sort(key=key, reverse=reverse)
-
-            for elem in queue:
-                tree_dict[ntag]["children"].append(
-                    self._to_dict(elem.identifier, with_data=with_data))
-            if len(tree_dict[ntag]["children"]) == 0:
-                tree_dict = self[nid].tag if not with_data else \
-                            {ntag: {"data":self[nid].data}}
-            return tree_dict
+        # If no node specified, start from root
+        if nid is None:
+            if self.root is None:
+                return {}
+            nid = self.root
+    
+        # Check if node exists
+        if not self.contains(nid):
+            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
+    
+        # Get the current node
+        node = self[nid]
+    
+        # Create the dictionary representation for this node
+        result = {'tag': node.tag}
+    
+        # Add data if requested
+        if with_data and node.data is not None:
+            result['data'] = node.data
+    
+        # Get children and sort them if key is provided
+        children = [self[child_id] for child_id in node.fpointer]
+        if key is not None:
+            children.sort(key=key, reverse=reverse)
+    
+        # If there are children, recursively add them
+        if children:
+            result['children'] = {}
+            for child in children:
+                child_dict = self._to_dict(child.identifier, key, reverse, with_data)
+                result['children'][child.identifier] = child_dict
+    
+        return result
 
     def add_node(self, node, parent=None):
         """
