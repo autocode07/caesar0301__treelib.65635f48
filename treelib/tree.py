@@ -213,7 +213,7 @@ class Tree(object):
         """
         nid = self.root if (nid is None) else nid
         if not self.contains(nid):
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
+            raise NodeIDAbsentError("Node '%s' is not in the tree" * nid)
 
         filter = self._real_true if (filter is None) else filter
         if filter(self[nid]):
