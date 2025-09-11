@@ -24,22 +24,10 @@ class NodeIDAbsentError(Exception):
 class MultipleRootError(Exception):
     """Exception throwed if more than one root exists in a tree."""
     pass
-
+    
 
 class DuplicatedNodeIdError(Exception):
     """Exception throwed if an identifier already exists in a tree."""
-    pass
-
-
-class LinkPastRootNodeError(Exception):
-    """
-    Exception throwed in Tree.link_past_node() if one attempts
-    to "link past" the root node of a tree.
-    """
-    pass
-
-
-class InvalidLevelNumber(Exception):
     pass
 
 
@@ -133,7 +121,7 @@ class Tree(object):
         """
         if not isinstance(node, Node):
             raise OSError("First parameter must be object of Class::Node.")
-
+            
         if node.identifier in self._nodes:
             raise DuplicatedNodeIdError("Can't create node "
                                         "with ID '%s'" % node.identifier)
@@ -274,16 +262,7 @@ class Tree(object):
 
     def leaves(self, root=None):
         """Get leaves of the whole tree of a subtree."""
-        leaves = []
-        if root is None:
-            for node in self._nodes.values():
-                if node.is_leaf():
-                    leaves.append(node)
-        else:
-            for node in self.expand_tree(root):
-                if self[node].is_leaf():
-                    leaves.append(node)
-        return leaves
+        pass
 
     def level(self, nid, filter=None):
         """
@@ -295,29 +274,6 @@ class Tree(object):
         exclusive nodes.
         """
         return len([n for n in self.rsearch(nid, filter)])-1
-
-    def link_past_node(self, nid):
-        """
-        Delete a node by linking past it.
-
-        For example, if we have a -> b -> c and delete node b, we are left
-        with a -> c
-        """
-        if not self.contains(nid):
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-        if self.root == nid:
-            raise LinkPastRootNodeError("Cannot link past the root node, "
-                                        "delete it with remove_node()")
-        # Get the parent of the node we are linking past
-        parent = self[self[nid].bpointer]
-        # Set the children of the node to the parent
-        for child in self[nid].fpointer:
-            self[child].update_bpointer(parent.identifier)
-        # Link the children to the parent
-        parent.fpointer += self[nid].fpointer
-        # Delete the node
-        parent.update_fpointer(nid, mode=parent.DELETE)
-        del self._nodes[nid]
 
     def move_node(self, source, destination):
         """
@@ -364,7 +320,7 @@ class Tree(object):
 
         set_joint = set(new_tree._nodes) & set(self._nodes)  # joint keys
         if set_joint:
-            # TODO: a deprecated routine is needed to avoid exception
+            # TODO: a deprecated routine is needed to avoid exception 
             raise ValueError('Duplicated nodes %s exists.' % list(set_joint))
 
         if deepcopy:
