@@ -635,10 +635,16 @@ class Tree(object):
 
         if not self.contains(nid):
             raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-
+    
         st.root = nid
-        for node_n in self.expand_tree(nid):
-            st._nodes.update({self[node_n].identifier: self[node_n]})
+    
+        # Add all nodes in the subtree to the new tree
+        for node_id in self.expand_tree(nid):
+            st._nodes[node_id] = self._nodes[node_id]
+    
+        # Update the root node's bpointer to None since it's now the root
+        st._nodes[nid].bpointer = None
+    
         return st
 
     def to_json(self, with_data=False):
