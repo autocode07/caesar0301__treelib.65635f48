@@ -160,7 +160,10 @@ class Tree(object):
         Return the children (Node) list of nid.
         Empty list is returned if nid does not exist
         """
-        return [self[i] for i in self.is_branch(nid)]
+        if nid is None or not self.contains(nid):
+            return []
+    
+        return [self[child_id] for child_id in self[nid].fpointer]
 
     def contains(self, nid):
         """Check if the tree contains node of given id"""
