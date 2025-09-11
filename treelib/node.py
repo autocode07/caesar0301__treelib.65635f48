@@ -54,6 +54,7 @@ class Node(object):
     @property
     def bpointer(self):
         """return the value of _bpointer; see below for the setter"""
+        """TODO: Implement this function"""
         return self._bpointer
 
     @bpointer.setter
