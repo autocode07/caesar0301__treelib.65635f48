@@ -474,20 +474,16 @@ class Tree(object):
         Traverse the tree branch along the branch from nid to its
         ancestors (until root).
         """
-        if nid is None:
+        if nid is None or not self.contains(nid):
             return
-
-        if not self.contains(nid):
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-
-        filter = (self._real_true) if (filter is None) else filter
-
+    
+        filter = self._real_true if (filter is None) else filter
+    
         current = nid
         while current is not None:
             if filter(self[current]):
                 yield current
-            # subtree() hasn't update the bpointer
-            current = self[current].bpointer if self.root != current else None
+            current = self[current].bpointer
 
     def save2file(self, filename, nid=None, level=ROOT, idhidden=True,
                   filter=None, key=None, reverse=False, line_type='ascii-ex'):
