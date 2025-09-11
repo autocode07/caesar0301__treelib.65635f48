@@ -172,31 +172,11 @@ class Tree(object):
         self.add_node(node, parent)
         return node
 
-    def depth(self, node=None):
+    def depth(self):
         """
-        Get the maximum level of this tree or the level of the given node
-
-        @param node Node instance or identifier
-        @return int
-        @throw NodeIDAbsentError
+        Get the maximum level of this tree
         """
-        ret = 0
-        if node is None:
-            # Get maximum level of this tree
-            leaves = self.leaves()
-            for leave in leaves:
-                level = self.level(leave.identifier)
-                ret = level if level >= ret else ret
-        else:
-            # Get level of the given node
-            if not isinstance(node, Node):
-                nid = node
-            else:
-                nid = node.identifier
-            if not self.contains(nid):
-                raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-            ret = self.level(nid)
-        return ret
+        pass
 
     def expand_tree(self, nid=None, mode=DEPTH, filter=None, key=None,
                     reverse=False):
