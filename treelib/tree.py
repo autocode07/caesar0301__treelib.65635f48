@@ -420,12 +420,6 @@ class Tree(object):
                                     "is not in the tree" % identifier)
 
         parent = self[identifier].bpointer
-        for id in self.expand_tree(identifier):
-            # TODO: implementing this function as a recursive function:
-            #       check if node has children
-            #       true -> run remove_node with child_id
-            #       no -> delete node
-            removed.append(id)
         cnt = len(removed)
         for id in removed:
             del self._nodes[id]
