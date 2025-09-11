@@ -397,12 +397,28 @@ class Tree(object):
          ['harry', 'jane', 'diane', 'george', 'jill'],
          ['harry', 'bill']]
         """
-        res = []
-
-        for leaf in self.leaves():
-            res.append([nid for nid in self.rsearch(leaf.identifier)][::-1])
-
-        return res
+        def _get_paths_from_node(nid, current_path):
+            """Helper function to get all paths from a node to its descendant leaves"""
+            current_path = current_path + [nid]
+        
+            # Check if this node is a leaf
+            if self[nid].is_leaf():
+                return [current_path]
+        
+            # If not a leaf, recursively get paths through all children
+            all_paths = []
+            for child_id in self[nid].fpointer:
+                child_paths = _get_paths_from_node(child_id, current_path)
+                all_paths.extend(child_paths)
+        
+            return all_paths
+    
+        # If tree is empty, return empty list
+        if self.root is None:
+            return []
+    
+        # Get all paths starting from root
+        return _get_paths_from_node(self.root, [])
 
     def remove_node(self, identifier):
         """
