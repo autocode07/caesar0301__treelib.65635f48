@@ -71,8 +71,7 @@ class Tree(object):
             self.root = tree.root
 
             if deep:
-                for nid in tree._nodes:
-                    self._nodes[nid] = deepcopy(tree._nodes[nid])
+                pass
             else:
                 self._nodes = tree._nodes
 
