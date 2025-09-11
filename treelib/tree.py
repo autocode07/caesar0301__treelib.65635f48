@@ -131,25 +131,26 @@ class Tree(object):
         Add a new node to tree.
         The 'node' parameter refers to an instance of Class::Node
         """
-        if not isinstance(node, Node):
-            raise OSError("First parameter must be object of Class::Node.")
-
+        # Check if node identifier already exists
         if node.identifier in self._nodes:
-            raise DuplicatedNodeIdError("Can't create node "
-                                        "with ID '%s'" % node.identifier)
-
+            raise DuplicatedNodeIdError("Node with identifier '%s' already exists" % node.identifier)
+    
+        # Add node to the nodes dictionary
+        self._nodes[node.identifier] = node
+    
+        # Handle root assignment
         if parent is None:
             if self.root is not None:
-                raise MultipleRootError("A tree takes one root merely.")
-            else:
-                self.root = node.identifier
-        elif not self.contains(parent):
-            raise NodeIDAbsentError("Parent node '%s' "
-                                    "is not in the tree" % parent)
-
-        self._nodes.update({node.identifier: node})
-        self.__update_fpointer(parent, node.identifier, Node.ADD)
-        self.__update_bpointer(node.identifier, parent)
+                raise MultipleRootError("Multiple root nodes are not allowed")
+            self.root = node.identifier
+        else:
+            # Check if parent exists
+            if not self.contains(parent):
+                raise NodeIDAbsentError("Parent node '%s' is not in the tree" % parent)
+        
+            # Establish parent-child relationship
+            self.__update_fpointer(parent, node.identifier, Node.ADD)
+            self.__update_bpointer(node.identifier, parent)
 
     def all_nodes(self):
         """Return all nodes in a list"""
