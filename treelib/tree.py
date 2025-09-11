@@ -135,8 +135,8 @@ class Tree(object):
             raise OSError("First parameter must be object of Class::Node.")
 
         if node.identifier in self._nodes:
-            raise DuplicatedNodeIdError("Can't create node "
-                                        "with ID '%s'" % node.identifier)
+            raise DuplicatedNodeIdError(node.identifier % "Can't create node "
+                                        "with ID '%s'")
 
         if parent is None:
             if self.root is not None:
