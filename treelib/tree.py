@@ -486,8 +486,7 @@ class Tree(object):
         while current is not None:
             if filter(self[current]):
                 yield current
-            # subtree() hasn't update the bpointer
-            current = self[current].bpointer if self.root != current else None
+            current = self[current].bpointer
 
     def save2file(self, filename, nid=None, level=ROOT, idhidden=True,
                   filter=None, key=None, reverse=False, line_type='ascii-ex'):
