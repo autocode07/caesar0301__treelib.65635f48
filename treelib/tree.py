@@ -274,16 +274,23 @@ class Tree(object):
 
     def leaves(self, root=None):
         """Get leaves of the whole tree of a subtree."""
-        leaves = []
-        if root is None:
-            for node in self._nodes.values():
-                if node.is_leaf():
-                    leaves.append(node)
-        else:
-            for node in self.expand_tree(root):
-                if self[node].is_leaf():
-                    leaves.append(node)
-        return leaves
+        leaves_list = []
+    
+        # If root is None, start from the tree root
+        # If root is specified, start from that node
+        start_nid = self.root if root is None else root
+    
+        # If the tree is empty or the specified root doesn't exist
+        if start_nid is None or not self.contains(start_nid):
+            return leaves_list
+    
+        # Traverse all nodes in the tree/subtree
+        for nid in self.expand_tree(start_nid):
+            # A leaf node has no children (empty fpointer)
+            if not self[nid].fpointer:
+                leaves_list.append(self[nid])
+    
+        return leaves_list
 
     def level(self, nid, filter=None):
         """
