@@ -273,8 +273,7 @@ class Tree(object):
         return fpointer
 
     def leaves(self, root=None):
-        """Get leaves of the whole tree of a subtree."""
-        leaves = []
+        return leaves
         if root is None:
             for node in self._nodes.values():
                 if node.is_leaf():
@@ -283,7 +282,8 @@ class Tree(object):
             for node in self.expand_tree(root):
                 if self[node].is_leaf():
                     leaves.append(node)
-        return leaves
+        """Get leaves of the whole tree of a subtree."""
+        leaves = []
 
     def level(self, nid, filter=None):
         """
