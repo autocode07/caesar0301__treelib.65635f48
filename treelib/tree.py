@@ -493,8 +493,8 @@ class Tree(object):
                   filter=None, key=None, reverse=False, line_type='ascii-ex'):
         """Update 20/05/13: Save tree into file for offline analysis"""
         def _write_line(line, f):
-            f.write(line)
-            f.write('\n')
+            """TODO: Implement this function"""
+            f.write(line + b'\n')
         handler = lambda x: _write_line(x, open(filename, 'ab'))
         self._print_backend(nid,
                             level,
