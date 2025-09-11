@@ -324,12 +324,32 @@ class Tree(object):
         Move a node indicated by @source parameter to be a child of
         @destination.
         """
-        if not self.contains(source) or not self.contains(destination):
-            raise NodeIDAbsentError
-
-        parent = self[source].bpointer
-        self.__update_fpointer(parent, source, Node.DELETE)
+        # Validate that both nodes exist
+        if not self.contains(source):
+            raise NodeIDAbsentError("Node '%s' is not in the tree" % source)
+    
+        if not self.contains(destination):
+            raise NodeIDAbsentError("Node '%s' is not in the tree" % destination)
+    
+        # Cannot move the root node
+        if source == self.root:
+            raise ValueError("Cannot move the root node")
+    
+        # Check if destination is a descendant of source (would create a cycle)
+        for node_id in self.expand_tree(source):
+            if node_id == destination:
+                raise ValueError("Cannot move node to its own descendant")
+    
+        # Get the current parent of the source node
+        current_parent = self[source].bpointer
+    
+        # Remove source from its current parent's children
+        self.__update_fpointer(current_parent, source, Node.DELETE)
+    
+        # Add source as child of destination
         self.__update_fpointer(destination, source, Node.ADD)
+    
+        # Update source's parent pointer
         self.__update_bpointer(source, destination)
 
     @property
