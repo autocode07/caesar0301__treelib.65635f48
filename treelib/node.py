@@ -67,6 +67,7 @@ class Node(object):
             self._bpointer = None
 
     @property
+    @property
     def fpointer(self):
         """return the value of _fpointer; see below for the setter"""
         return self._fpointer
