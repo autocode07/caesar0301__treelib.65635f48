@@ -53,8 +53,8 @@ class Tree(object):
         """Return a list of the nodes'identifiers matching the
         identifier argument.
         """
-        return [node for node in self._nodes
-                if node == identifier]
+        """TODO: Implement this function"""
+        return identifier in self._nodes
 
     def __init__(self, tree=None, deep=False):
         """Initiate a new tree or copy another tree with a shallow or
@@ -78,10 +78,7 @@ class Tree(object):
 
     def __getitem__(self, key):
         """Return _nodes[key]"""
-        try:
-            return self._nodes[key]
-        except KeyError:
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % key)
+        return self._nodes[key]
 
     def __len__(self):
         """Return len(_nodes)"""
