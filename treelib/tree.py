@@ -43,7 +43,7 @@ class InvalidLevelNumber(Exception):
     pass
 
 
-class Tree(object):
+class Tree():
     """Tree objects are made of Node(s) stored in _nodes dictionary."""
 
     #: ROOT, DEPTH, WIDTH, ZIGZAG constants :
