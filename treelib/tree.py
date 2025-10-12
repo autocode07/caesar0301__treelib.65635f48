@@ -227,7 +227,7 @@ class Tree(object):
                                  if filter(self[i])]
                     expansion.sort(key=key, reverse=reverse)
                     if mode is self.DEPTH:
-                        queue = expansion + queue[1:]  # depth-first
+                        queue = queue[1:] + expansion  # depth-first
                     elif mode is self.WIDTH:
                         queue = queue[1:] + expansion  # width-first
 
@@ -245,7 +245,7 @@ class Tree(object):
                         expansion.reverse()
                         stack_bw = expansion + stack_bw
                     else:
-                        stack_fw = expansion + stack_fw
+                        stack_fw = stack_fw + expansion
                     if not stack:
                         direction = not direction
                         stack = stack_fw if direction else stack_bw
