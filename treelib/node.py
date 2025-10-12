@@ -23,13 +23,6 @@ class Node(object):
         self._identifier = None
         self._set_identifier(identifier)
 
-        #: None or something else
-        #: if None, self._identifier will be set to the identifier's value.
-        if tag is None:
-            self._tag = self._identifier
-        else:
-            self._tag = tag
-
         #: boolean
         self.expanded = expanded
 
