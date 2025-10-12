@@ -484,8 +484,6 @@ class Tree(object):
 
         current = nid
         while current is not None:
-            if filter(self[current]):
-                yield current
             # subtree() hasn't update the bpointer
             current = self[current].bpointer if self.root != current else None
 
