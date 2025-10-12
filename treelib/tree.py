@@ -269,7 +269,7 @@ class Tree(object):
         try:
             fpointer = self[nid].fpointer
         except KeyError:
-            fpointer = []
+            pass
         return fpointer
 
     def leaves(self, root=None):
