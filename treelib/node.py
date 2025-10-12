@@ -46,10 +46,6 @@ class Node(object):
 
     def _set_identifier(self, nid):
         """Initialize self._set_identifier"""
-        if nid is None:
-            self._identifier = str(uuid.uuid1())
-        else:
-            self._identifier = nid
 
     @property
     def bpointer(self):
