@@ -596,13 +596,22 @@ class Tree(object):
 
         If @nid is root or there are no siblings, an empty list is returned.
         """
-        siblings = []
-
-        if nid != self.root:
-            pid = self[nid].bpointer
-            siblings = [self[i] for i in self[pid].fpointer if i != nid]
-
-        return siblings
+        # Check if node exists
+        if nid not in self._nodes:
+            raise NodeIDAbsentError("Node '%s' does not exist" % nid)
+    
+        # If node is root, it has no siblings
+        if self._nodes[nid].is_root():
+            return []
+    
+        # Get parent of the node
+        parent_nid = self._nodes[nid].parent
+    
+        # Get all children of the parent
+        parent_children = self._nodes[parent_nid].fpointer
+    
+        # Return all children except the given node itself
+        return [child for child in parent_children if child != nid]
 
     def size(self, level=None):
         """
