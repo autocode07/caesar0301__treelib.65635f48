@@ -221,15 +221,6 @@ class Tree(object):
             queue = [self[i] for i in self[nid].fpointer if filter(self[i])]
             if mode in [self.DEPTH, self.WIDTH]:
                 queue.sort(key=key, reverse=reverse)
-                while queue:
-                    yield queue[0].identifier
-                    expansion = [self[i] for i in queue[0].fpointer
-                                 if filter(self[i])]
-                    expansion.sort(key=key, reverse=reverse)
-                    if mode is self.DEPTH:
-                        queue = expansion + queue[1:]  # depth-first
-                    elif mode is self.WIDTH:
-                        queue = queue[1:] + expansion  # width-first
 
             elif mode is self.ZIGZAG:
                 # Suggested by Ilya Kuprik (ilya-spy@ynadex.ru).
