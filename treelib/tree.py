@@ -598,10 +598,6 @@ class Tree(object):
         """
         siblings = []
 
-        if nid != self.root:
-            pid = self[nid].bpointer
-            siblings = [self[i] for i in self[pid].fpointer if i != nid]
-
         return siblings
 
     def size(self, level=None):
