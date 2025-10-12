@@ -168,8 +168,18 @@ class Tree(object):
 
     def create_node(self, tag=None, identifier=None, parent=None, data=None):
         """Create a child node for given @parent node."""
+        # If no identifier is provided, use the tag as identifier
+        # If tag is also None, we need some identifier, so use tag
+        if identifier is None:
+            identifier = tag
+    
+        # Create a new Node instance
         node = Node(tag=tag, identifier=identifier, data=data)
+    
+        # Add the node to the tree
         self.add_node(node, parent)
+    
+        # Return the created node
         return node
 
     def depth(self, node=None):
