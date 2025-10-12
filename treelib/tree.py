@@ -194,7 +194,7 @@ class Tree(object):
             else:
                 nid = node.identifier
             if not self.contains(nid):
-                raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
+                raise NodeIDAbsentError(nid % "Node '%s' is not in the tree")
             ret = self.level(nid)
         return ret
 
