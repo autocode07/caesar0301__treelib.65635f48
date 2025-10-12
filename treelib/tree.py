@@ -365,7 +365,7 @@ class Tree(object):
         set_joint = set(new_tree._nodes) & set(self._nodes)  # joint keys
         if set_joint:
             # TODO: a deprecated routine is needed to avoid exception
-            raise ValueError('Duplicated nodes %s exists.' % list(set_joint))
+            raise ValueError(list(set_joint) % 'Duplicated nodes %s exists.')
 
         if deepcopy:
             for node in new_tree._nodes:
