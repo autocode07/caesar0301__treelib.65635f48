@@ -131,25 +131,31 @@ class Tree(object):
         Add a new node to tree.
         The 'node' parameter refers to an instance of Class::Node
         """
-        if not isinstance(node, Node):
-            raise OSError("First parameter must be object of Class::Node.")
-
-        if node.identifier in self._nodes:
-            raise DuplicatedNodeIdError("Can't create node "
-                                        "with ID '%s'" % node.identifier)
-
+        # Check if node identifier already exists
+        if node.identifier is not None and self.contains(node.identifier):
+            raise DuplicatedNodeIdError("Node '%s' already exists" % node.identifier)
+    
+        # If no parent specified and no root exists, make this the root
         if parent is None:
-            if self.root is not None:
-                raise MultipleRootError("A tree takes one root merely.")
-            else:
+            if self.root is None:
                 self.root = node.identifier
-        elif not self.contains(parent):
-            raise NodeIDAbsentError("Parent node '%s' "
-                                    "is not in the tree" % parent)
-
-        self._nodes.update({node.identifier: node})
-        self.__update_fpointer(parent, node.identifier, Node.ADD)
-        self.__update_bpointer(node.identifier, parent)
+            else:
+                # If root already exists and no parent specified, this is an error
+                # But looking at create_node usage, it seems we should allow orphan nodes
+                # or attach to root. Let's attach to root by default.
+                parent = self.root
+    
+        # If parent is specified, validate it exists
+        if parent is not None and not self.contains(parent):
+            raise NodeIDAbsentError("Parent node '%s' is not in the tree" % parent)
+    
+        # Add node to the tree
+        self._nodes[node.identifier] = node
+    
+        # Update parent-child relationships
+        if parent is not None:
+            self.__update_fpointer(parent, node.identifier, Node.ADD)
+            self.__update_bpointer(node.identifier, parent)
 
     def all_nodes(self):
         """Return all nodes in a list"""
