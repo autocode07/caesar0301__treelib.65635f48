@@ -434,6 +434,10 @@ class Tree(object):
         return cnt
 
     def remove_subtree(self, nid):
+        # Update its parent info
+        self.__update_fpointer(parent, nid, Node.DELETE)
+        for id in removed:
+            st._nodes.update({id: self._nodes.pop(id)})
         """
         Return a subtree deleted from this tree. If nid is None, an
         empty tree is returned.
@@ -450,24 +454,20 @@ class Tree(object):
         delete nodes from a tree, as the other one need memory
         allocation to store the new tree.
         """
+        self[nid].bpointer = None  # reset root parent for the new tree
+        return st
         st = Tree()
-        if nid is None:
-            return st
+        removed = []
 
         if not self.contains(nid):
             raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-        st.root = nid
-
-        parent = self[nid].bpointer
-        self[nid].bpointer = None  # reset root parent for the new tree
-        removed = []
         for id in self.expand_tree(nid):
             removed.append(id)
-        for id in removed:
-            st._nodes.update({id: self._nodes.pop(id)})
-        # Update its parent info
-        self.__update_fpointer(parent, nid, Node.DELETE)
-        return st
+
+        parent = self[nid].bpointer
+        st.root = nid
+        if nid is None:
+            return st
 
     def rsearch(self, nid, filter=None):
         """
