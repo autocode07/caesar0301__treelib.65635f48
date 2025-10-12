@@ -49,12 +49,9 @@ class Tree(object):
     #: ROOT, DEPTH, WIDTH, ZIGZAG constants :
     (ROOT, DEPTH, WIDTH, ZIGZAG) = list(range(4))
 
-    def __contains__(self, identifier):
-        """Return a list of the nodes'identifiers matching the
-        identifier argument.
-        """
-        return [node for node in self._nodes
-                if node == identifier]
+    def contains(self, nid):
+        """Check if the tree contains node of given id"""
+        return True if nid in self._nodes else False
 
     def __init__(self, tree=None, deep=False):
         """Initiate a new tree or copy another tree with a shallow or

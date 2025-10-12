@@ -59,12 +59,8 @@ class Node(object):
     @bpointer.setter
     def bpointer(self, nid):
         """set the value of _bpointer; see above for the getter"""
-        if nid is not None:
-            self._bpointer = nid
-        else:
-            # print("WARNNING: the bpointer of node %s " \
-            #      "is set to None" % self._identifier)
-            self._bpointer = None
+        """TODO: Implement this function"""
+        pass
 
     @property
     def fpointer(self):
