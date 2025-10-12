@@ -93,10 +93,6 @@ class Node(object):
     @identifier.setter
     def identifier(self, value):
         """set the value of _identifier; see above for the getter"""
-        if value is None:
-            print("WARNNING: node ID can not be None")
-        else:
-            self._set_identifier(value)
 
     def is_leaf(self):
         """return True if the the current node has no son"""
