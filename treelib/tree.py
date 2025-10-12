@@ -303,20 +303,27 @@ class Tree(object):
         For example, if we have a -> b -> c and delete node b, we are left
         with a -> c
         """
+        # Check if node exists
         if not self.contains(nid):
             raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-        if self.root == nid:
-            raise LinkPastRootNodeError("Cannot link past the root node, "
-                                        "delete it with remove_node()")
-        # Get the parent of the node we are linking past
-        parent = self[self[nid].bpointer]
-        # Set the children of the node to the parent
-        for child in self[nid].fpointer:
-            self[child].update_bpointer(parent.identifier)
-        # Link the children to the parent
-        parent.fpointer += self[nid].fpointer
-        # Delete the node
-        parent.update_fpointer(nid, mode=parent.DELETE)
+    
+        # Cannot link past the root node
+        if nid == self.root:
+            raise LinkPastRootNodeError("Cannot link past the root node")
+    
+        # Get parent and children of the node to be removed
+        parent_id = self[nid].bpointer
+        children_ids = self[nid].fpointer[:]  # Make a copy of the list
+    
+        # Remove the target node from its parent's children list
+        self.__update_fpointer(parent_id, nid, Node.DELETE)
+    
+        # Add all children of the target node as children of the parent
+        for child_id in children_ids:
+            self.__update_fpointer(parent_id, child_id, Node.ADD)
+            self.__update_bpointer(child_id, parent_id)
+    
+        # Remove the node from the tree
         del self._nodes[nid]
 
     def move_node(self, source, destination):
