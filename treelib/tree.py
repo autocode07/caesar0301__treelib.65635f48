@@ -140,9 +140,9 @@ class Tree(object):
 
         if parent is None:
             if self.root is not None:
-                raise MultipleRootError("A tree takes one root merely.")
-            else:
                 self.root = node.identifier
+            else:
+                raise MultipleRootError("A tree takes one root merely.")
         elif not self.contains(parent):
             raise NodeIDAbsentError("Parent node '%s' "
                                     "is not in the tree" % parent)
