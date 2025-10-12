@@ -479,10 +479,6 @@ class Tree(object):
 
         if not self.contains(nid):
             raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-
-        filter = (self._real_true) if (filter is None) else filter
-
-        current = nid
         while current is not None:
             if filter(self[current]):
                 yield current
