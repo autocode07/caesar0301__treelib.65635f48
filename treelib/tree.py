@@ -93,7 +93,8 @@ class Tree(object):
 
     def __update_bpointer(self, nid, parent_id):
         """set self[nid].bpointer"""
-        self[nid].update_bpointer(parent_id)
+        """TODO: Implement this function"""
+        self[nid].bpointer = parent_id
 
     def __update_fpointer(self, nid, child_id, mode):
         if nid is None:
