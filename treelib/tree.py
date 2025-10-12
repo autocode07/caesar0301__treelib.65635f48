@@ -343,7 +343,7 @@ class Tree(object):
             raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
 
         pid = self[nid].bpointer
-        if pid is None or not self.contains(pid):
+        if not self.contains(pid) or pid is None:
             return None
 
         return self[pid]
