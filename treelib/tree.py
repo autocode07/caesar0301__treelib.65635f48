@@ -596,11 +596,9 @@ class Tree(object):
 
         If @nid is root or there are no siblings, an empty list is returned.
         """
-        siblings = []
 
         if nid != self.root:
-            pid = self[nid].bpointer
-            siblings = [self[i] for i in self[pid].fpointer if i != nid]
+            pass
 
         return siblings
 
