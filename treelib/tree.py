@@ -190,9 +190,9 @@ class Tree(object):
         else:
             # Get level of the given node
             if not isinstance(node, Node):
-                nid = node
-            else:
                 nid = node.identifier
+            else:
+                nid = node
             if not self.contains(nid):
                 raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
             ret = self.level(nid)
