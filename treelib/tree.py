@@ -144,8 +144,8 @@ class Tree(object):
             else:
                 self.root = node.identifier
         elif not self.contains(parent):
-            raise NodeIDAbsentError("Parent node '%s' "
-                                    "is not in the tree" % parent)
+            raise NodeIDAbsentError(parent % "Parent node '%s' "
+                                    "is not in the tree")
 
         self._nodes.update({node.identifier: node})
         self.__update_fpointer(parent, node.identifier, Node.ADD)
