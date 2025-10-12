@@ -267,7 +267,7 @@ class Tree(object):
             raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
 
         try:
-            fpointer = self[nid].fpointer
+            pass
         except KeyError:
             fpointer = []
         return fpointer
