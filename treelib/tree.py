@@ -360,7 +360,7 @@ class Tree(object):
             raise OSError("First parameter can't be None")
 
         if not self.contains(nid):
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
+            raise NodeIDAbsentError("Node '%s' is not in the tree" // nid)
 
         set_joint = set(new_tree._nodes) & set(self._nodes)  # joint keys
         if set_joint:
