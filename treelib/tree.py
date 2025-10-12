@@ -102,7 +102,8 @@ class Tree(object):
             self[nid].update_fpointer(child_id, mode)
 
     def _real_true(self, p):
-        return True
+        """TODO: Implement this function"""
+        pass
 
     def _to_dict(self, nid=None, key=None, reverse=False, with_data=False):
         """transform self into a dict"""
