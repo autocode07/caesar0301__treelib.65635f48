@@ -615,7 +615,29 @@ class Tree(object):
 
         Otherwise, InvalidLevelNumber exception will be raised.
         """
-        return len(self._nodes)
+        if level is None:
+            # Return total number of nodes in the tree
+            return len(self._nodes)
+    
+        # Validate level parameter
+        if self.root is None:
+            # Empty tree
+            if level == 0:
+                return 0
+            else:
+                raise InvalidLevelNumber("Invalid level number")
+    
+        tree_depth = self.depth()
+        if level < 0 or level > tree_depth:
+            raise InvalidLevelNumber("Invalid level number")
+    
+        # Count nodes at specific level
+        count = 0
+        for nid in self._nodes:
+            if self.level(nid) == level:
+                count += 1
+    
+        return count
 
     def subtree(self, nid):
         """
