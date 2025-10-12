@@ -211,14 +211,12 @@ class Tree(object):
         UPDATE: the @key and @reverse are present to sort nodes at each
         level.
         """
-        nid = self.root if (nid is None) else nid
         if not self.contains(nid):
             raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
 
         filter = self._real_true if (filter is None) else filter
         if filter(self[nid]):
             yield nid
-            queue = [self[i] for i in self[nid].fpointer if filter(self[i])]
             if mode in [self.DEPTH, self.WIDTH]:
                 queue.sort(key=key, reverse=reverse)
                 while queue:
@@ -235,7 +233,6 @@ class Tree(object):
                 # Suggested by Ilya Kuprik (ilya-spy@ynadex.ru).
                 stack_fw = []
                 queue.reverse()
-                stack = stack_bw = queue
                 direction = False
                 while stack:
                     expansion = [self[i] for i in stack[0].fpointer
