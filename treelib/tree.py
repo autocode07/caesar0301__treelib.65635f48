@@ -49,13 +49,6 @@ class Tree(object):
     #: ROOT, DEPTH, WIDTH, ZIGZAG constants :
     (ROOT, DEPTH, WIDTH, ZIGZAG) = list(range(4))
 
-    def __contains__(self, identifier):
-        """Return a list of the nodes'identifiers matching the
-        identifier argument.
-        """
-        return [node for node in self._nodes
-                if node == identifier]
-
     def __init__(self, tree=None, deep=False):
         """Initiate a new tree or copy another tree with a shallow or
         deep copy.
@@ -100,9 +93,6 @@ class Tree(object):
             return
         else:
             self[nid].update_fpointer(child_id, mode)
-
-    def _real_true(self, p):
-        return True
 
     def _to_dict(self, nid=None, key=None, reverse=False, with_data=False):
         """transform self into a dict"""
@@ -285,40 +275,6 @@ class Tree(object):
                     leaves.append(node)
         return leaves
 
-    def level(self, nid, filter=None):
-        """
-        Get the node level in this tree.
-        The level is an integer starting with '0' at the root.
-        In other words, the root lives at level '0';
-
-        Update: @filter params is added to calculate level passing
-        exclusive nodes.
-        """
-        return len([n for n in self.rsearch(nid, filter)])-1
-
-    def link_past_node(self, nid):
-        """
-        Delete a node by linking past it.
-
-        For example, if we have a -> b -> c and delete node b, we are left
-        with a -> c
-        """
-        if not self.contains(nid):
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-        if self.root == nid:
-            raise LinkPastRootNodeError("Cannot link past the root node, "
-                                        "delete it with remove_node()")
-        # Get the parent of the node we are linking past
-        parent = self[self[nid].bpointer]
-        # Set the children of the node to the parent
-        for child in self[nid].fpointer:
-            self[child].update_bpointer(parent.identifier)
-        # Link the children to the parent
-        parent.fpointer += self[nid].fpointer
-        # Delete the node
-        parent.update_fpointer(nid, mode=parent.DELETE)
-        del self._nodes[nid]
-
     def move_node(self, source, destination):
         """
         Move a node indicated by @source parameter to be a child of
@@ -489,22 +445,6 @@ class Tree(object):
             # subtree() hasn't update the bpointer
             current = self[current].bpointer if self.root != current else None
 
-    def save2file(self, filename, nid=None, level=ROOT, idhidden=True,
-                  filter=None, key=None, reverse=False, line_type='ascii-ex'):
-        """Update 20/05/13: Save tree into file for offline analysis"""
-        def _write_line(line, f):
-            f.write(line)
-            f.write('\n')
-        handler = lambda x: _write_line(x, open(filename, 'ab'))
-        self._print_backend(nid,
-                            level,
-                            idhidden,
-                            filter,
-                            key,
-                            reverse,
-                            line_type,
-                            handler)
-
     def show(self, nid=None, level=ROOT, idhidden=True, filter=None,
              key=None, reverse=False, line_type='ascii-ex'):
         self._print_backend(nid,
@@ -589,20 +529,6 @@ class Tree(object):
                           func,
                           iflast)
                 iflast.pop()
-
-    def siblings(self, nid):
-        """
-        Return the siblings of given @nid.
-
-        If @nid is root or there are no siblings, an empty list is returned.
-        """
-        siblings = []
-
-        if nid != self.root:
-            pid = self[nid].bpointer
-            siblings = [self[i] for i in self[pid].fpointer if i != nid]
-
-        return siblings
 
     def size(self, level=None):
         """
