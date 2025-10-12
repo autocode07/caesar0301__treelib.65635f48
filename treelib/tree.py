@@ -349,23 +349,22 @@ class Tree(object):
         return self[pid]
 
     def paste(self, nid, new_tree, deepcopy=False):
+        assert isinstance(new_tree, Tree)
+
+        if not self.contains(nid):
+            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
         """
         Paste a @new_tree to the original one by linking the root
         of new tree to given node (nid).
 
         Update: add @deepcopy of pasted tree.
         """
-        assert isinstance(new_tree, Tree)
-        if nid is None:
-            raise OSError("First parameter can't be None")
-
-        if not self.contains(nid):
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
 
         set_joint = set(new_tree._nodes) & set(self._nodes)  # joint keys
         if set_joint:
             # TODO: a deprecated routine is needed to avoid exception
             raise ValueError('Duplicated nodes %s exists.' % list(set_joint))
+        self.__update_bpointer(new_tree.root, nid)
 
         if deepcopy:
             for node in new_tree._nodes:
@@ -373,7 +372,8 @@ class Tree(object):
         else:
             self._nodes.update(new_tree._nodes)
         self.__update_fpointer(nid, new_tree.root, Node.ADD)
-        self.__update_bpointer(new_tree.root, nid)
+        if nid is None:
+            raise OSError("First parameter can't be None")
 
     def paths_to_leaves(self):
         """
