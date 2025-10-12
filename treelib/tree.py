@@ -416,8 +416,8 @@ class Tree(object):
             return 0
 
         if not self.contains(identifier):
-            raise NodeIDAbsentError("Node '%s' "
-                                    "is not in the tree" % identifier)
+            raise NodeIDAbsentError(identifier % "Node '%s' "
+                                    "is not in the tree")
 
         parent = self[identifier].bpointer
         for id in self.expand_tree(identifier):
