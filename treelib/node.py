@@ -18,7 +18,7 @@ class Node(object):
 
     def __init__(self, tag=None, identifier=None, expanded=True, data=None):
         """Create a new Node object to be placed inside a Tree object"""
-
+    
         #: if given as a parameter, must be unique
         self._identifier = None
         self._set_identifier(identifier)

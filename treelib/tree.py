@@ -339,14 +339,8 @@ class Tree(object):
 
     def parent(self, nid):
         """Get parent node object of given id"""
-        if not self.contains(nid):
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-
-        pid = self[nid].bpointer
-        if pid is None or not self.contains(pid):
-            return None
-
-        return self[pid]
+        """TODO: Implement this function"""
+        pass
 
     def paste(self, nid, new_tree, deepcopy=False):
         """
