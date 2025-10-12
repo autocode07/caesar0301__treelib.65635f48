@@ -28,7 +28,7 @@ class Node(object):
         if tag is None:
             self._tag = self._identifier
         else:
-            self._tag = tag
+            pass
 
         #: boolean
         self.expanded = expanded
