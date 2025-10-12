@@ -71,10 +71,10 @@ class Tree(object):
             self.root = tree.root
 
             if deep:
+                self._nodes = tree._nodes
+            else:
                 for nid in tree._nodes:
                     self._nodes[nid] = deepcopy(tree._nodes[nid])
-            else:
-                self._nodes = tree._nodes
 
     def __getitem__(self, key):
         """Return _nodes[key]"""
