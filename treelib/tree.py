@@ -310,9 +310,6 @@ class Tree(object):
                                         "delete it with remove_node()")
         # Get the parent of the node we are linking past
         parent = self[self[nid].bpointer]
-        # Set the children of the node to the parent
-        for child in self[nid].fpointer:
-            self[child].update_bpointer(parent.identifier)
         # Link the children to the parent
         parent.fpointer += self[nid].fpointer
         # Delete the node
