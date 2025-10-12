@@ -64,6 +64,9 @@ i = 1
 start_depth = rootPath.count('/')
 
 
+import os
+import zlib
+
 def get_noteid(depth, root, dir):
     """ get_noteid returns
         - depth contains the current depth of the folder hierarchy
@@ -75,7 +78,17 @@ def get_noteid(depth, root, dir):
         <depth>_<dirname>+++<crc32>
         e.g. 2_Folder_XYZ_1+++<crc32>
     """
-    return str(str(depth) + '_' + dir).replace(" ", "_") + '+++' + crc32(os.path.join(root, dir))
+    # Get the directory name and replace spaces with underscores
+    dirname = os.path.basename(dir).replace(' ', '_')
+    
+    # Calculate the absolute path
+    abs_path = os.path.join(root, dir)
+    
+    # Generate CRC32 hash of the absolute path
+    crc32_hash = zlib.crc32(abs_path.encode('utf-8')) & 0xffffffff
+    
+    # Format and return the result
+    return f"{depth}_{dirname}+++{crc32_hash}"
 
 # TODO: Verzeichnistiefe pruefen: Was ist mit sowas /mp3/
 
