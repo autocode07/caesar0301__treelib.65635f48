@@ -252,9 +252,10 @@ class Tree(object):
 
     def get_node(self, nid):
         """Return the node with nid. None returned if nid not exists."""
-        if nid is None or not self.contains(nid):
+        if nid in self._nodes:
+            return self._nodes[nid]
+        else:
             return None
-        return self._nodes[nid]
 
     def is_branch(self, nid):
         """
