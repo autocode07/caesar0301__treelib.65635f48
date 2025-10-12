@@ -577,18 +577,6 @@ class Tree(object):
             key = (lambda x: x) if (key is None) else key
             queue.sort(key=key, reverse=reverse)
             level += 1
-            for element in queue:
-                iflast.append(queue.index(element) == len(queue)-1)
-                self._print_backend(element.identifier,
-                          level,
-                          idhidden,
-                          filter,
-                          key,
-                          reverse,
-                          line_type,
-                          func,
-                          iflast)
-                iflast.pop()
 
     def siblings(self, nid):
         """
