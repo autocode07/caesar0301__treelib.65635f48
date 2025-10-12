@@ -294,7 +294,24 @@ class Tree(object):
         Update: @filter params is added to calculate level passing
         exclusive nodes.
         """
-        return len([n for n in self.rsearch(nid, filter)])-1
+        if not self.contains(nid):
+            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
+    
+        filter = self._real_true if filter is None else filter
+    
+        level = 0
+        current = nid
+    
+        # Traverse up to the root
+        while current != self.root:
+            parent = self[current].bpointer
+            if parent is None:
+                break
+            if filter(self[parent]):
+                level += 1
+            current = parent
+    
+        return level
 
     def link_past_node(self, nid):
         """
