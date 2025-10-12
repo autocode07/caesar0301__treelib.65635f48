@@ -630,8 +630,6 @@ class Tree(object):
         This line creates a deep copy of the entire tree.
         """
         st = Tree()
-        if nid is None:
-            return st
 
         if not self.contains(nid):
             raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
