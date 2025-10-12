@@ -38,9 +38,6 @@ class Node(object):
         #: identifier(s) of the soons' node(s) :
         self._fpointer = list()
 
-        #: None or whatever given as a parameter
-        self.data = data
-
     def __lt__(self, other):
         return self.tag < other.tag
 
