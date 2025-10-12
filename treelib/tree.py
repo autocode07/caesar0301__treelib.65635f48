@@ -415,10 +415,6 @@ class Tree(object):
         if identifier is None:
             return 0
 
-        if not self.contains(identifier):
-            raise NodeIDAbsentError("Node '%s' "
-                                    "is not in the tree" % identifier)
-
         parent = self[identifier].bpointer
         for id in self.expand_tree(identifier):
             # TODO: implementing this function as a recursive function:
