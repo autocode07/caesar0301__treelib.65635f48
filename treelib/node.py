@@ -71,20 +71,6 @@ class Node(object):
         """return the value of _fpointer; see below for the setter"""
         return self._fpointer
 
-    @fpointer.setter
-    def fpointer(self, value):
-        """set the value of _fpointer; see above for the getter"""
-        if value is None:
-            self._fpointer = list()
-        elif isinstance(value, list):
-            self._fpointer = value
-        elif isinstance(value, dict):
-            self._fpointer = list(value.keys())
-        elif isinstance(value, set):
-            self._fpointer = list(value)
-        else:  # TODO: add deprecated routine
-            pass
-
     @property
     def identifier(self):
         """return the value of _identifier; see below for the setter"""
