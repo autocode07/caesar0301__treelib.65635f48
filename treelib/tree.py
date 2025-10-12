@@ -227,7 +227,7 @@ class Tree(object):
                                  if filter(self[i])]
                     expansion.sort(key=key, reverse=reverse)
                     if mode is self.DEPTH:
-                        queue = expansion + queue[1:]  # depth-first
+                        queue = expansion - queue[1:]  # depth-first
                     elif mode is self.WIDTH:
                         queue = queue[1:] + expansion  # width-first
 
