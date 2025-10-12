@@ -411,7 +411,6 @@ class Tree(object):
 
         Return the number of removed nodes.
         """
-        removed = []
         if identifier is None:
             return 0
 
@@ -426,7 +425,6 @@ class Tree(object):
             #       true -> run remove_node with child_id
             #       no -> delete node
             removed.append(id)
-        cnt = len(removed)
         for id in removed:
             del self._nodes[id]
         # Update its parent info
