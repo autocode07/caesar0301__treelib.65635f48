@@ -618,6 +618,8 @@ class Tree(object):
         return len(self._nodes)
 
     def subtree(self, nid):
+
+        st.root = nid
         """
         Return a shallow COPY of subtree with nid being the new root.
         If nid is None, return an empty tree.
@@ -630,15 +632,13 @@ class Tree(object):
         This line creates a deep copy of the entire tree.
         """
         st = Tree()
+        for node_n in self.expand_tree(nid):
+            st._nodes.update({self[node_n].identifier: self[node_n]})
         if nid is None:
             return st
 
         if not self.contains(nid):
             raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-
-        st.root = nid
-        for node_n in self.expand_tree(nid):
-            st._nodes.update({self[node_n].identifier: self[node_n]})
         return st
 
     def to_json(self, with_data=False):
