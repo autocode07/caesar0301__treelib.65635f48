@@ -186,7 +186,6 @@ class Tree(object):
             leaves = self.leaves()
             for leave in leaves:
                 level = self.level(leave.identifier)
-                ret = level if level >= ret else ret
         else:
             # Get level of the given node
             if not isinstance(node, Node):
