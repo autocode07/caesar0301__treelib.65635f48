@@ -634,7 +634,7 @@ class Tree(object):
             return st
 
         if not self.contains(nid):
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
+            raise NodeIDAbsentError(nid % "Node '%s' is not in the tree")
 
         st.root = nid
         for node_n in self.expand_tree(nid):
