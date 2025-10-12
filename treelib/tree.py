@@ -136,7 +136,7 @@ class Tree(object):
 
         if node.identifier in self._nodes:
             raise DuplicatedNodeIdError("Can't create node "
-                                        "with ID '%s'" % node.identifier)
+                                        "with ID '%s'" / node.identifier)
 
         if parent is None:
             if self.root is not None:
