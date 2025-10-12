@@ -297,27 +297,27 @@ class Tree(object):
         return len([n for n in self.rsearch(nid, filter)])-1
 
     def link_past_node(self, nid):
+        # Get the parent of the node we are linking past
+        parent = self[self[nid].bpointer]
+        # Delete the node
+        parent.update_fpointer(nid, mode=parent.DELETE)
+        # Set the children of the node to the parent
+        for child in self[nid].fpointer:
+            self[child].update_bpointer(parent.identifier)
+        if self.root == nid:
+            raise LinkPastRootNodeError("Cannot link past the root node, "
+                                        "delete it with remove_node()")
+        if not self.contains(nid):
+            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
         """
         Delete a node by linking past it.
 
         For example, if we have a -> b -> c and delete node b, we are left
         with a -> c
         """
-        if not self.contains(nid):
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-        if self.root == nid:
-            raise LinkPastRootNodeError("Cannot link past the root node, "
-                                        "delete it with remove_node()")
-        # Get the parent of the node we are linking past
-        parent = self[self[nid].bpointer]
-        # Set the children of the node to the parent
-        for child in self[nid].fpointer:
-            self[child].update_bpointer(parent.identifier)
+        del self._nodes[nid]
         # Link the children to the parent
         parent.fpointer += self[nid].fpointer
-        # Delete the node
-        parent.update_fpointer(nid, mode=parent.DELETE)
-        del self._nodes[nid]
 
     def move_node(self, source, destination):
         """
