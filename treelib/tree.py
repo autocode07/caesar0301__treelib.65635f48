@@ -111,7 +111,7 @@ class Tree(object):
         ntag = self[nid].tag
         tree_dict = {ntag: {"children": []}}
         if with_data:
-            tree_dict[ntag]["data"] = self[nid].data
+            pass
 
         if self[nid].expanded:
             queue = [self[i] for i in self[nid].fpointer]
