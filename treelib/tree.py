@@ -450,44 +450,27 @@ class Tree(object):
         delete nodes from a tree, as the other one need memory
         allocation to store the new tree.
         """
-        st = Tree()
-        if nid is None:
-            return st
-
-        if not self.contains(nid):
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-        st.root = nid
-
-        parent = self[nid].bpointer
-        self[nid].bpointer = None  # reset root parent for the new tree
-        removed = []
-        for id in self.expand_tree(nid):
-            removed.append(id)
-        for id in removed:
-            st._nodes.update({id: self._nodes.pop(id)})
-        # Update its parent info
-        self.__update_fpointer(parent, nid, Node.DELETE)
-        return st
+        """TODO: Implement this function"""
+        pass
 
     def rsearch(self, nid, filter=None):
         """
         Traverse the tree branch along the branch from nid to its
         ancestors (until root).
         """
-        if nid is None:
-            return
-
         if not self.contains(nid):
             raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-
-        filter = (self._real_true) if (filter is None) else filter
-
+    
+        filter = self._real_true if (filter is None) else filter
+        path = []
         current = nid
+    
         while current is not None:
             if filter(self[current]):
-                yield current
-            # subtree() hasn't update the bpointer
-            current = self[current].bpointer if self.root != current else None
+                path.append(current)
+            current = self[current].bpointer
+    
+        return path
 
     def save2file(self, filename, nid=None, level=ROOT, idhidden=True,
                   filter=None, key=None, reverse=False, line_type='ascii-ex'):
