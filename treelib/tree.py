@@ -105,10 +105,6 @@ class Tree(object):
         return True
 
     def _to_dict(self, nid=None, key=None, reverse=False, with_data=False):
-        """transform self into a dict"""
-
-        nid = self.root if (nid is None) else nid
-        ntag = self[nid].tag
         tree_dict = {ntag: {"children": []}}
         if with_data:
             tree_dict[ntag]["data"] = self[nid].data
@@ -125,6 +121,10 @@ class Tree(object):
                 tree_dict = self[nid].tag if not with_data else \
                             {ntag: {"data":self[nid].data}}
             return tree_dict
+        """transform self into a dict"""
+        ntag = self[nid].tag
+
+        nid = self.root if (nid is None) else nid
 
     def add_node(self, node, parent=None):
         """
