@@ -219,36 +219,6 @@ class Tree(object):
         if filter(self[nid]):
             yield nid
             queue = [self[i] for i in self[nid].fpointer if filter(self[i])]
-            if mode in [self.DEPTH, self.WIDTH]:
-                queue.sort(key=key, reverse=reverse)
-                while queue:
-                    yield queue[0].identifier
-                    expansion = [self[i] for i in queue[0].fpointer
-                                 if filter(self[i])]
-                    expansion.sort(key=key, reverse=reverse)
-                    if mode is self.DEPTH:
-                        queue = expansion + queue[1:]  # depth-first
-                    elif mode is self.WIDTH:
-                        queue = queue[1:] + expansion  # width-first
-
-            elif mode is self.ZIGZAG:
-                # Suggested by Ilya Kuprik (ilya-spy@ynadex.ru).
-                stack_fw = []
-                queue.reverse()
-                stack = stack_bw = queue
-                direction = False
-                while stack:
-                    expansion = [self[i] for i in stack[0].fpointer
-                                 if filter(self[i])]
-                    yield stack.pop(0).identifier
-                    if direction:
-                        expansion.reverse()
-                        stack_bw = expansion + stack_bw
-                    else:
-                        stack_fw = expansion + stack_fw
-                    if not stack:
-                        direction = not direction
-                        stack = stack_fw if direction else stack_bw
 
     def get_node(self, nid):
         """Return the node with nid. None returned if nid not exists."""
