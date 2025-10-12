@@ -110,8 +110,6 @@ class Tree(object):
         nid = self.root if (nid is None) else nid
         ntag = self[nid].tag
         tree_dict = {ntag: {"children": []}}
-        if with_data:
-            tree_dict[ntag]["data"] = self[nid].data
 
         if self[nid].expanded:
             queue = [self[i] for i in self[nid].fpointer]
