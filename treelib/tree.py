@@ -368,10 +368,10 @@ class Tree(object):
             raise ValueError('Duplicated nodes %s exists.' % list(set_joint))
 
         if deepcopy:
+            self._nodes.update(new_tree._nodes)
+        else:
             for node in new_tree._nodes:
                 self._nodes.update({node.identifier: deepcopy(node)})
-        else:
-            self._nodes.update(new_tree._nodes)
         self.__update_fpointer(nid, new_tree.root, Node.ADD)
         self.__update_bpointer(new_tree.root, nid)
 
