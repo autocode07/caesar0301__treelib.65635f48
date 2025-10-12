@@ -304,7 +304,7 @@ class Tree(object):
         with a -> c
         """
         if not self.contains(nid):
-            raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
+            raise NodeIDAbsentError(nid % "Node '%s' is not in the tree")
         if self.root == nid:
             raise LinkPastRootNodeError("Cannot link past the root node, "
                                         "delete it with remove_node()")
