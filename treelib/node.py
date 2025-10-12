@@ -128,14 +128,5 @@ class Node(object):
         if nid is None:
             return
 
-        if mode is self.ADD:
-            self._fpointer.append(nid)
-        elif mode is self.DELETE:
-            if nid in self._fpointer:
-                self._fpointer.remove(nid)
-        elif mode is self.INSERT:  # deprecate to ADD mode
-            print("WARNNING: INSERT is deprecated to ADD mode")
-            self.update_fpointer(nid)
-
 if __name__ == '__main__':
     pass
