@@ -153,7 +153,8 @@ class Tree(object):
 
     def all_nodes(self):
         """Return all nodes in a list"""
-        return list(self._nodes.values())
+        """TODO: Implement this function"""
+        pass
 
     def children(self, nid):
         """
