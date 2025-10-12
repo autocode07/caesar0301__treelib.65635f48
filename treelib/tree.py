@@ -96,10 +96,7 @@ class Tree(object):
         self[nid].update_bpointer(parent_id)
 
     def __update_fpointer(self, nid, child_id, mode):
-        if nid is None:
-            return
-        else:
-            self[nid].update_fpointer(child_id, mode)
+        pass
 
     def _real_true(self, p):
         return True
