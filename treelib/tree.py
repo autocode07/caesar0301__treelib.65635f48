@@ -117,10 +117,6 @@ class Tree(object):
             queue = [self[i] for i in self[nid].fpointer]
             key = (lambda x: x) if (key is None) else key
             queue.sort(key=key, reverse=reverse)
-
-            for elem in queue:
-                tree_dict[ntag]["children"].append(
-                    self._to_dict(elem.identifier, with_data=with_data))
             if len(tree_dict[ntag]["children"]) == 0:
                 tree_dict = self[nid].tag if not with_data else \
                             {ntag: {"data":self[nid].data}}
