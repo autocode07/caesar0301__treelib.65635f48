@@ -397,12 +397,40 @@ class Tree(object):
          ['harry', 'jane', 'diane', 'george', 'jill'],
          ['harry', 'bill']]
         """
-        res = []
-
-        for leaf in self.leaves():
-            res.append([nid for nid in self.rsearch(leaf.identifier)][::-1])
-
-        return res
+        def dfs_paths(node, current_path):
+            # Add current node to path
+            current_path = current_path + [node.identifier.lower()]
+        
+            # If this is a leaf node (no children), return the path
+            if not hasattr(node, 'children') or not node.children:
+                return [current_path]
+        
+            # If this node has children, recursively get paths through each child
+            all_paths = []
+            for child in node.children:
+                child_paths = dfs_paths(child, current_path)
+                all_paths.extend(child_paths)
+        
+            return all_paths
+    
+        # Handle case where self is the root node
+        if hasattr(self, 'identifier'):
+            return dfs_paths(self, [])
+    
+        # Handle case where self has a root attribute
+        elif hasattr(self, 'root'):
+            return dfs_paths(self.root, [])
+    
+        # Handle case where self has multiple roots
+        elif hasattr(self, 'roots'):
+            all_paths = []
+            for root in self.roots:
+                root_paths = dfs_paths(root, [])
+                all_paths.extend(root_paths)
+            return all_paths
+    
+        # If no clear tree structure found, return empty list
+        return []
 
     def remove_node(self, identifier):
         """
