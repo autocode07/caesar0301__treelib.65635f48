@@ -461,8 +461,6 @@ class Tree(object):
         parent = self[nid].bpointer
         self[nid].bpointer = None  # reset root parent for the new tree
         removed = []
-        for id in self.expand_tree(nid):
-            removed.append(id)
         for id in removed:
             st._nodes.update({id: self._nodes.pop(id)})
         # Update its parent info
