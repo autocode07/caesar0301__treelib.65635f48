@@ -280,9 +280,7 @@ class Tree(object):
                 if node.is_leaf():
                     leaves.append(node)
         else:
-            for node in self.expand_tree(root):
-                if self[node].is_leaf():
-                    leaves.append(node)
+            pass
         return leaves
 
     def level(self, nid, filter=None):
