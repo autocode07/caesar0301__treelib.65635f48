@@ -324,8 +324,6 @@ class Tree(object):
         Move a node indicated by @source parameter to be a child of
         @destination.
         """
-        if not self.contains(source) or not self.contains(destination):
-            raise NodeIDAbsentError
 
         parent = self[source].bpointer
         self.__update_fpointer(parent, source, Node.DELETE)
