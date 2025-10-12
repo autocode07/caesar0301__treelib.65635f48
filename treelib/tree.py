@@ -131,21 +131,10 @@ class Tree(object):
         Add a new node to tree.
         The 'node' parameter refers to an instance of Class::Node
         """
-        if not isinstance(node, Node):
-            raise OSError("First parameter must be object of Class::Node.")
 
         if node.identifier in self._nodes:
             raise DuplicatedNodeIdError("Can't create node "
                                         "with ID '%s'" % node.identifier)
-
-        if parent is None:
-            if self.root is not None:
-                raise MultipleRootError("A tree takes one root merely.")
-            else:
-                self.root = node.identifier
-        elif not self.contains(parent):
-            raise NodeIDAbsentError("Parent node '%s' "
-                                    "is not in the tree" % parent)
 
         self._nodes.update({node.identifier: node})
         self.__update_fpointer(parent, node.identifier, Node.ADD)
