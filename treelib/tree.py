@@ -40,6 +40,7 @@ class LinkPastRootNodeError(Exception):
 
 
 class InvalidLevelNumber(Exception):
+    """Exception thrown when an invalid level number is provided."""
     pass
 
 
