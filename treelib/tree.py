@@ -40,6 +40,7 @@ class LinkPastRootNodeError(Exception):
 
 
 class InvalidLevelNumber(Exception):
+    """Exception thrown when an invalid level number is provided."""
     pass
 
 
@@ -180,23 +181,31 @@ class Tree(object):
         @return int
         @throw NodeIDAbsentError
         """
-        ret = 0
         if node is None:
-            # Get maximum level of this tree
-            leaves = self.leaves()
-            for leave in leaves:
-                level = self.level(leave.identifier)
-                ret = level if level >= ret else ret
+            # Return the maximum depth of the entire tree
+            if self.root is None:
+                return 0
+        
+            max_depth = 0
+            for nid in self._nodes:
+                node_level = self.level(nid)
+                if node_level > max_depth:
+                    max_depth = node_level
+            return max_depth
         else:
-            # Get level of the given node
-            if not isinstance(node, Node):
-                nid = node
-            else:
+            # Return the level of the specific node
+            # Handle both Node instances and identifiers
+            if hasattr(node, 'identifier'):
+                # It's a Node instance
                 nid = node.identifier
+            else:
+                # It's an identifier
+                nid = node
+            
             if not self.contains(nid):
                 raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
-            ret = self.level(nid)
-        return ret
+            
+            return self.level(nid)
 
     def expand_tree(self, nid=None, mode=DEPTH, filter=None, key=None,
                     reverse=False):
