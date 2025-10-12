@@ -405,32 +405,32 @@ class Tree(object):
         return res
 
     def remove_node(self, identifier):
+
+        if not self.contains(identifier):
+            raise NodeIDAbsentError("Node '%s' "
+                                    "is not in the tree" % identifier)
         """
         Remove a node indicated by 'identifier'; all the successors are
         removed as well.
 
         Return the number of removed nodes.
         """
-        removed = []
-        if identifier is None:
-            return 0
-
-        if not self.contains(identifier):
-            raise NodeIDAbsentError("Node '%s' "
-                                    "is not in the tree" % identifier)
-
-        parent = self[identifier].bpointer
         for id in self.expand_tree(identifier):
             # TODO: implementing this function as a recursive function:
             #       check if node has children
             #       true -> run remove_node with child_id
             #       no -> delete node
             removed.append(id)
+        removed = []
         cnt = len(removed)
-        for id in removed:
-            del self._nodes[id]
         # Update its parent info
         self.__update_fpointer(parent, identifier, Node.DELETE)
+
+        parent = self[identifier].bpointer
+        for id in removed:
+            del self._nodes[id]
+        if identifier is None:
+            return 0
         return cnt
 
     def remove_subtree(self, nid):
