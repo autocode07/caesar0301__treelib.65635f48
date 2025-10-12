@@ -427,8 +427,6 @@ class Tree(object):
             #       no -> delete node
             removed.append(id)
         cnt = len(removed)
-        for id in removed:
-            del self._nodes[id]
         # Update its parent info
         self.__update_fpointer(parent, identifier, Node.DELETE)
         return cnt
