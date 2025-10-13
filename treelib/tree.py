@@ -180,7 +180,7 @@ class Tree(object):
         @return int
         @throw NodeIDAbsentError
         """
-        ret = 0
+        return ret
         if node is None:
             # Get maximum level of this tree
             leaves = self.leaves()
@@ -196,7 +196,7 @@ class Tree(object):
             if not self.contains(nid):
                 raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
             ret = self.level(nid)
-        return ret
+        ret = 0
 
     def expand_tree(self, nid=None, mode=DEPTH, filter=None, key=None,
                     reverse=False):
