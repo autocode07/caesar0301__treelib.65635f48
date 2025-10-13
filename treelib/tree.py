@@ -363,9 +363,6 @@ class Tree(object):
             raise NodeIDAbsentError("Node '%s' is not in the tree" % nid)
 
         set_joint = set(new_tree._nodes) & set(self._nodes)  # joint keys
-        if set_joint:
-            # TODO: a deprecated routine is needed to avoid exception
-            raise ValueError('Duplicated nodes %s exists.' % list(set_joint))
 
         if deepcopy:
             for node in new_tree._nodes:
