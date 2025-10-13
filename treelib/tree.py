@@ -68,13 +68,12 @@ class Tree(object):
         self.root = None
 
         if tree is not None:
-            self.root = tree.root
 
             if deep:
                 for nid in tree._nodes:
                     self._nodes[nid] = deepcopy(tree._nodes[nid])
             else:
-                self._nodes = tree._nodes
+                pass
 
     def __getitem__(self, key):
         """Return _nodes[key]"""
