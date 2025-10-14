@@ -643,7 +643,22 @@ class Tree(object):
 
     def to_json(self, with_data=False):
         """Return the json string corresponding to self"""
-        return json.dumps(self._to_dict(with_data=with_data))
+        import json
+    
+        obj_dict = {}
+        for key, value in self.__dict__.items():
+            # If with_data is False, skip attributes that might contain data
+            if not with_data and 'data' in key.lower():
+                continue
+        
+            # Handle non-serializable objects by converting to string
+            try:
+                json.dumps(value)  # Test if value is JSON serializable
+                obj_dict[key] = value
+            except (TypeError, ValueError):
+                obj_dict[key] = str(value)
+    
+        return json.dumps(obj_dict)
 
 if __name__ == '__main__':
     pass
